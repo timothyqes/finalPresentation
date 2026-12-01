@@ -4,11 +4,36 @@
 #include <string>
 #include <vector>
 
+struct Car
+{
+	int mileage; //75'000
+	std::string make; //ex: Hyundai
+	std::string model; //Elantra
+};
+
+void modifyCar(Car car)
+{
+	car.mileage = 1231; 
+	car.make = "Ford"; 
+}
+
+struct Soul
+{
+	bool hasBeenBaptized = false; 
+	int unforgivenMortalSins = 0; 
+
+};
+
+
+
 /* sacramentOfBaptism() asks and stores whether the person is baptized, and also prompts, stores, and 
 notifies of the person's forgiven sins after receiving the sacrament. The only way to proceed to the 
 other sacraments (i.e., functions) is for the person to be baptized. Once nameOfPerson is baptized,
 they should not be able to go through this function again. */
-void sacramentOfBaptism(bool checkBaptism, std::string promptBaptism, int userInput, std::string nameOfPerson, sacraments::listOfSins forgivenVenialSinsList, sacraments::listOfSins forgivenMortalSinsList, int forgivenMortalSinsIndex, int forgivenVenialSinsIndex, int unforgivenVenialSins, int unforgivenMortalSins, int absolution_i)
+void sacramentOfBaptism(std::string nameOfPerson, std::string promptBaptism, 
+	bool checkBaptism, std::vector<int> forgivenVenialSinsList, int forgivenVenialSinsIndex, 
+	std::vector<int> forgivenMortalSinsList, int forgivenMortalSinsIndex, int unforgivenMortalSins, 
+	int unforgivenVenialSins, int absolution_i, std::string promptRepentance, bool checkRepentance)
 {
 	//Prompts for whether the person is baptized:
 	std::cout << "Is " << nameOfPerson << "baptized? (enter 'yes' or 'no'): " << std::endl;
@@ -17,12 +42,13 @@ void sacramentOfBaptism(bool checkBaptism, std::string promptBaptism, int userIn
 	if (promptBaptism == "yes")
 	{
 		checkBaptism = true;
-		//Prompt and store forgiven venial sins before baptism:
+
+		//Prompting and storing forgiven venial sins before baptism:
 		std::cout << "How many venial sins (i.e., sins that do not break relationship with God) did "
 			<< nameOfPerson << " commmit before reception of the Sacrament? " <<
 			std::endl;
-		std::cout << "Enter a number that is not spelt out (e.g., '10'): " << std::endl;
-		std::cin, forgivenVenialSinsList[forgivenVenialSinsIndex]; //I.e., 0, the first item.
+		std::cout << "(Must enter a number that is not spelt out (e.g., '10'): " << std::endl;
+		std::cin, forgivenVenialSinsList[forgivenVenialSinsIndex]; //I.e., index 0, for the first item.
 
 		//Prompt and store unforgiven mortal sins before baptism:
 		std::cout << "How many mortal sins (sins that break relationship with God) did " <<
@@ -38,7 +64,7 @@ void sacramentOfBaptism(bool checkBaptism, std::string promptBaptism, int userIn
 		forgivenVenialSinsIndex++;
 
 		//Proceeds to the Sacrament of Confession after reaching this point.
-		sacraments::sacramentOfConfession(checkBaptism, nameOfPerson, promptBaptism, std::string promptRepentance, bool checkRepentance, forgivenVenialSinsList, unforgivenVenialSins, forgivenMortalSinsList, unforgivenMortalSins, absolution_i);
+		sacraments::sacramentOfConfession(checkBaptism, nameOfPerson, promptBaptism, promptRepentance, checkRepentance, forgivenVenialSinsList, unforgivenVenialSins, forgivenMortalSinsList, unforgivenMortalSins, absolution_i);
 	}
 
 	else //I.e., Anything besides "no" is inputted about whether he/she is baptized.
@@ -49,7 +75,6 @@ void sacramentOfBaptism(bool checkBaptism, std::string promptBaptism, int userIn
 
 		if (promptBaptism == "yes")
 		{
-			bool checkBaptism = true;
 			//Prompt and store forgiven venial sins before baptism:
 			std::cout << "How many venial sins (i.e., sins that do not break relationship with God) did "
 				<< nameOfPerson << " commmit before reception of the Sacrament? " <<
@@ -70,57 +95,30 @@ void sacramentOfBaptism(bool checkBaptism, std::string promptBaptism, int userIn
 			forgivenVenialSinsIndex++;
 
 			//Proceeds to the Sacrament of Confession after reaching this point.
-			sacraments::sacramentOfConfession(checkBaptism, nameOfPerson, promptBaptism, std::string promptRepentance, bool checkRepentance, forgivenVenialSinsList, unforgivenVenialSins, forgivenMortalSinsList, unforgivenMortalSins, absolution_i);
+			sacraments::sacramentOfConfession(checkBaptism, nameOfPerson, promptRepentance, 
+				checkRepentance, forgivenVenialSinsList, forgivenVenialSinsIndex, unforgivenVenialSins, 
+				forgivenMortalSinsList, forgivenMortalSinsIndex, unforgivenMortalSins, absolution_i);
 		}
 		else
 		{
 			/* Proceeding to the Sacrament of Holy Communion, since the person cannot go to 
 				confession if they are not baptized. Instead they may receive a blessing from a priest 
 				during Holy Mass. */
-			sacraments::sacramentOfCommunion(bool checkDesireToReceive, bool checkDesireForABlessing, std::string nameOfPerson, bool checkBaptism, std::string desireToReceive, bool checkStateOfGrace, std::string desireForABlessing, std::string nameOfPerson, sacraments::listOfSins forgivenVenialSinsList, int unforgivenVenialSins, int absolution_i);
+			sacraments::sacramentOfCommunion(checkDesireToReceive, checkDesireForABlessing, 
+				nameOfPerson, checkBaptism, desireToReceive, checkStateOfGrace, 
+				desireForABlessing, sacraments::listOfSins forgivenVenialSinsList, unforgivenVenialSins,
+				absolution_i);
 		}
 	}
 }
 
-
-void sacramentOfConfession(bool checkBaptism, std::string nameOfPerson, std::string promptBaptism, std::string promptRepentance, bool checkRepentance, sacraments::listOfSins forgivenVenialSinsList, int forgivenVenialSinsIndex, int unforgivenVenialSins, sacraments::listOfSins forgivenMortalSinsList, int forgivenMortalSinsIndex, int unforgivenMortalSins, int absolution_i)
+void assignPenance(int unforgivenVenialSins, int unforgivenMortalSins, std::string nameOfPerson, bool checkDesireToReceive, bool checkDesireForABlessing, bool checkBaptism, std::string desireToReceive, bool checkStateOfGrace, std::string desireForABlessing, std::vector<int> forgivenVenialSInsLIst, int unforgivenVenialSIns, int absolution_i)
 {
-	if (checkBaptism == true)
-	{
-		std::cout << nameOfPerson <<
-			" enters the confessional, asks for the priest's blessing, and confesses their sins. "
-			<< std::endl;
-		std::cout << "Before beginning, is " << nameOfPerson <<
-			"reasonably trying to repent of their sins? (enter 'yes' or 'no'): " << std::endl;
-		std::getline(std::cin, promptRepentance);
-		if (promptRepentance == "yes")
-		{
-			checkRepentance = true;
-		}
-		else //Continues to the else statement below after switching the bool variable to false.
-		{
-			checkRepentance = false;
-		}
-
-		if (checkRepentance == true) //The person will receive the sacrament.
-		{
-			std::cout << "How many venial sins " <<
-				"(i.e., sins that do not break relationship with God) did " << nameOfPerson <<
-				" commmit between now and after last receiving absolution? " << std::endl;
-			std::cin, forgivenVenialSinsList[forgivenVenialSinsIndex]; //Working on whether I should use cin here.
-			std::cin, unforgivenVenialSins;
-
-			//Prompt and store unforgiven mortal sins before baptism:
-			std::cout << "How many mortal sins (i.e., sins that break relationship with God) did " <<
-				nameOfPerson << "commit between now and after last receiving absolution? " << std::endl;
-			std::cin, forgivenMortalSinsList[forgivenMortalSinsIndex];
-			std::cin, unforgivenMortalSins;
-
-			if ((unforgivenVenialSins == 0) && (unforgivenMortalSins == 0))
+	if ((unforgivenVenialSins == 0) && (unforgivenMortalSins == 0))
 			{
-				std::cout << nameOfPerson << " is in a state of grace, and may receive" << 
+				std::cout << nameOfPerson << " is in a state of grace, and may receive" <<
 					"Holy Communion." << std::endl;
-				sacraments::sacramentOfCommunion(bool checkDesireToReceive, bool checkDesireForABlessing, std::string nameOfPerson, bool checkBaptism, std::string desireToReceive, bool checkStateOfGrace, std::string desireForABlessing, std::string nameOfPerson, sacraments::listOfSins forgivenVenialSinsList, int unforgivenVenialSins, int absolution_i);
+				sacraments::sacramentOfCommunion(checkDesireToReceive, bool checkDesireForABlessing, bool checkBaptism, std::string desireToReceive, bool checkStateOfGrace, std::string desireForABlessing, std::string nameOfPerson, sacraments::listOfSins forgivenVenialSinsList, int unforgivenVenialSins, int absolution_i);
 			}
 
 			else if ((unforgivenVenialSins >= 1) || (unforgivenMortalSins >= 1))
@@ -152,6 +150,43 @@ void sacramentOfConfession(bool checkBaptism, std::string nameOfPerson, std::str
 				std::cout << "The priest tells " << nameOfPerson << " that their penance is " <<
 					" to pray the whole rosary once. " << std::endl;
 			}
+}
+
+void sacramentOfConfession(bool checkBaptism, std::string nameOfPerson, std::string promptRepentance, bool checkRepentance, std::vector<int> forgivenVenialSinsList, int forgivenVenialSinsIndex, int unforgivenVenialSins, std::vector<int> forgivenMortalSinsList, int forgivenMortalSinsIndex, int unforgivenMortalSins, int absolution_i, std::string desireToReceive, bool checkDesireToReceive, bool checkStateOfGrace, std::string desireForABlessing, bool checkDesireForABlessing)
+{
+	if (checkBaptism == true)
+	{
+		std::cout << nameOfPerson <<
+			" enters the confessional, asks for the priest's blessing, and confesses their sins. "
+			<< std::endl;
+		std::cout << "Before beginning, is " << nameOfPerson <<
+			"reasonably trying to repent of their sins? (enter 'yes' or 'no'): " << std::endl;
+		std::getline(std::cin, promptRepentance);
+		if (promptRepentance == "yes")
+		{
+			checkRepentance = true;
+		}
+
+		else
+		{
+			checkRepentance = false;
+		}
+
+		if (checkRepentance == true) //The person will receive the sacrament.
+		{
+			std::cout << "How many venial sins " <<
+				"(i.e., sins that do not break relationship with God) did " << nameOfPerson <<
+				" commmit between now and after last receiving absolution? " << std::endl;
+			std::cin, forgivenVenialSinsList[forgivenVenialSinsIndex];
+			std::cin, unforgivenVenialSins;
+
+			//Prompt and store unforgiven mortal sins before baptism:
+			std::cout << "How many mortal sins (i.e., sins that break relationship with God) did " <<
+				nameOfPerson << "commit between now and after last receiving absolution? " << std::endl;
+			std::cin, forgivenMortalSinsList[forgivenMortalSinsIndex];
+			std::cin, unforgivenMortalSins;
+
+			assignPenance(unforgivenVenialSins, unforgivenMortalSins, nameOfPerson);
 
 			//Mercy.
 			std::cout << nameOfPerson << " is then asked to pray the Act of Contrition prayer. " <<
@@ -169,8 +204,9 @@ void sacramentOfConfession(bool checkBaptism, std::string nameOfPerson, std::str
 			forgivenVenialSinsIndex++;
 
 			//Proceeds to the Sacrament of Communion at the end of this if() statement.
-			sacramentOfCommunion(bool checkDesireToReceive, bool checkDesireForABlessing, std::string nameOfPerson, bool checkBaptism, std::string desireToReceive, bool checkStateOfGrace, std::string desireForABlessing, std::string nameOfPerson, sacraments::listOfSins forgivenVenialSinsList, int unforgivenVenialSins, int absolution_i);
+			sacramentOfCommunion(bool checkDesireToReceive, bool checkDesireForABlessing, std::string nameOfPerson, bool checkBaptism, std::string desireToReceive, bool checkStateOfGrace, std::string desireForABlessing, sacraments::listOfSins forgivenVenialSinsList, int unforgivenVenialSins, int absolution_i);
 		}
+
 		else //nameOfPerson will be turned away from the sacrament, since they are not trying to repent.
 		{
 			std::cout << "The priest tells " << nameOfPerson << "that they are needing to make a " <<
@@ -181,13 +217,17 @@ void sacramentOfConfession(bool checkBaptism, std::string nameOfPerson, std::str
 			/* The person returns to the confessional at the end of this else statment without
 				receiving absolution. This will give them the opportunity to say "yes" to the
 				repentance prompt. */
-			sacramentOfConfession(bool checkBaptism, std::string nameOfPerson, std::string promptBaptism, std::string promptRepentance, bool checkRepentance, sacraments::listOfSins forgivenVenialSinsList, int unforgivenVenialSins, sacraments::listOfSins forgivenMortalSinsList, int unforgivenMortalSins, int absolution_i);
+			sacramentOfConfession(checkBaptism, nameOfPerson, promptRepentance, checkRepentance, forgivenVenialSinsList, forgivenVenialSinsIndex, unforgivenVenialSins, forgivenMortalSinsList, forgivenMortalSinsIndex, unforgivenMortalSins, absolution_i, desireToReceive, checkDesireToReceive, checkStateOfGrace, desireForABlessing, checkDesireForABlessing);
 		}
+	}
+	else //I.e., checkBaptism = false.
+	{
+		sacramentOfCommunion(nameOfPerson, desireToReceive, checkDesireToReceive, checkStateOfGrace, checkBaptism, forgivenVenialSinsList, forgivenVenialSinsIndex, unforgivenVenialSins, absolution_i, desireForABlessing, checkDesireForABlessing, unforgivenMortalSins, promptRepentance, checkRepentance, forgivenMortalSinsList, forgivenMortalSinsIndex);
 	}
 }
 
 
-void sacramentOfCommunion(bool checkDesireToReceive, bool checkDesireForABlessing, std::string nameOfPerson, bool checkBaptism, std::string desireToReceive, bool checkStateOfGrace, std::string desireForABlessing, std::string nameOfPerson, sacraments::listOfSins forgivenVenialSinsList, int forgivenVenialSinsIndex, int unforgivenVenialSins, int unforgivenMortalSins, int absolution_i)
+void sacramentOfCommunion(std::string nameOfPerson, std::string desireToReceive, bool checkDesireToReceive, bool checkStateOfGrace, bool checkBaptism, std::vector<int> forgivenVenialSinsList, int forgivenVenialSinsIndex, int unforgivenVenialSins, int absolution_i, int unforgivenMortalSins, std::string desireForABlessing, bool checkDesireForABlessing, std::string promptRepentance, bool checkRepentance, std::vector<int> forgivenMortalSinsList, int forgivenMortalSinsIndex)
 {
 	//nameOfPerson goes to Mass.
 	std::cout << nameOfPerson << " is attending Holy Mass, and the celebration reaches a point " <<
@@ -224,14 +264,15 @@ void sacramentOfCommunion(bool checkDesireToReceive, bool checkDesireForABlessin
 		std::cin, forgivenVenialSinsList[forgivenVenialSinsIndex];
 
 		//Mercy:
-		checkDesireToReceive = true;
 		unforgivenVenialSins = 0;
+		forgivenVenialSinsIndex++;
 		absolution_i++;
 
 
 		//Returns the person to the Sacrament of Confession.
-		sacramentOfConfession(bool checkBaptism, std::string nameOfPerson, std::string promptBaptism, std::string promptRepentance, bool checkRepentance, sacraments::listOfSins forgivenVenialSinsList, int unforgivenVenialSins, sacraments::listOfSins forgivenMortalSinsList, int unforgivenMortalSins, int absolution_i);
+		sacramentOfConfession(checkBaptism, nameOfPerson, promptRepentance, checkRepentance, forgivenVenialSinsList, forgivenVenialSinsIndex, unforgivenVenialSins, forgivenMortalSinsList, forgivenMortalSinsIndex, unforgivenMortalSins, absolution_i);
 	}
+
 	else if ((checkDesireToReceive == true) && (checkStateOfGrace == false) || 
 		(checkBaptism == false))
 	{

@@ -67,10 +67,17 @@ int main()
 	std::cout << "Enter the name of a person: " << std::endl;
 	std::getline(std::cin, nameOfPerson);
 
+	std::string promptBaptism;
+	bool checkBaptism;
+	std::string promptRepentance;
+	bool checkRepentance; 
+
 	//Most of the code lies on this line:
 	while (forgivenMortalSinsIndex != 9)
 	{
-		sacraments::sacramentOfBaptism(bool checkBaptism, std::string promptBaptism, int userInput, std::string nameOfPerson, sacraments::listOfSins forgivenVenialSinsList, sacraments::listOfSins forgivenMortalSinsList, int unforgivenVenialSins, int unforgivenMortalSins, int absolution_i);
+		sacraments::sacramentOfBaptism(nameOfPerson, promptBaptism, checkBaptism, 
+			forgivenVenialSinsList, forgivenVenialSinsIndex, forgivenMortalSinsList, forgivenMortalSinsIndex, 
+			unforgivenMortalSins, unforgivenVenialSins, absolution_i, promptRepentance, checkRepentance);
 	}
 	//Prints the number of venial and mortal sins forgiven for every moment of absolution.
 	if (forgivenMortalSinsIndex == 9)
