@@ -6,7 +6,7 @@
 
 int main()
 {
-	//Teacher added this comment just to test if repo owner sees it. 
+	//Teacher added this comment just to test if repo owner sees it. okay - tim
 
 	//Counting unforgiven and forgiven sins, using integers and arrays:
 	int unforgivenVenialSins = 0;
