@@ -6,6 +6,8 @@
 
 int main()
 {
+	//Teacher added this comment just to test if repo owner sees it. 
+
 	//Counting unforgiven and forgiven sins, using integers and arrays:
 	int unforgivenVenialSins = 0;
 	int unforgivenMortalSins = 0;
