@@ -6,40 +6,43 @@
 
 int main()
 {
+	Person person;
+	CountingSins countingSins;
 
-	Person person; 
-	std::cout << "What is your name?" << std::endl; 
-	std::getline(std::cin, person.name); 
-
-	
-	//Total forgiven and unforgiven sins:
-	//int totalUnforgivenSins = unforgivenVenialSins + unforgivenMortalSins;
-	//int totalSinsForgiven = forgivenVenialSinsList.size() + forgivenMortalSinsList.size();
+	//Prompting and storing the name of the person:
+	std::cout << "Enter the name of a person (yourself, or an imaginary person). " << std::endl;
+	std::cout << "They will have the opportunity to be baptized, be forgiven by God in the Sacrament "
+		<< " of Confession, and to receive Jesus in the Sacrament of Holy Communion. " << std::endl;
+	std::cout << "These sacraments restore and strengthen relationship with God. "
+		<< std::endl;
+	std::getline(std::cin, person.name);
 
 	//To be in a state of grace, a person must have no unforgiven mortal sins:
-	bool stateOfGrace = true;
-
 	if (person.unforgivenMortalSinsCount >= 1)
 	{
-		stateOfGrace = false;
+		person.stateOfGrace = false;
 	}
 
 	else
 	{
-		stateOfGrace = true;
+		person.stateOfGrace = true;
 	}
 
-	//Most of the code lies on this line:
-	while (person.forgivenMortalSinsList.size() != 9)
+	//Most of the code lies on this loop:
+	while (person.forgivenMortalSinsList.size() != 9) //I.e., ten slots have not been filled yet.
 	{
-		sacraments::sacramentOfBaptism(person);
+		sacraments::sacramentOfBaptism(person, countingSins);
 	}
 	//Prints the number of venial and mortal sins forgiven for every moment of absolution.
-	//if (forgivenMortalSinsIndex == 9)
-	//{
-	//	std::cout << "Total forgiven venial sins: " << forgivenVenialSinsList.size() << std::endl;
-	//	std::cout << "Total forgiven mortal sins: " << forgivenMortalSinsList.size() << std::endl;
-	//	std::cout << nameOfPerson << "has been forgiven of " << totalSinsForgiven << " sins total " <<
-	//		std::endl;
-	//}
+	if (person.forgivenMortalSinsList.size() == 9)
+	{
+		std::cout << "Total forgiven venial sins: " << person.forgivenVenialSinsList.size()
+			<< std::endl;
+		std::cout << "Total forgiven mortal sins: " << person.forgivenMortalSinsList.size()
+			<< std::endl;
+		int totalSinsForgiven = person.forgivenVenialSinsList.size()
+			+ person.forgivenMortalSinsList.size();
+		std::cout << person.name << "has been forgiven of " << totalSinsForgiven << " sins total " <<
+			std::endl;
+	}
 }
